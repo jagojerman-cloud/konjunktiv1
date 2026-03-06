@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Konjunktiv I Quiz</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(to bottom,#87CEEB,#dff4ff);
+text-align:center;
+padding:40px;
+}
+
+.quiz{
+background:white;
+max-width:750px;
+margin:auto;
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+.question{
+margin:30px 0;
+}
+
+.answers button{
+margin:8px;
+padding:12px 28px;
+font-size:16px;
+border:none;
+border-radius:10px;
+background:#2196f3;
+color:white;
+cursor:pointer;
+box-shadow:0 6px #0d47a1;
+transition:0.2s;
+}
+
+.answers button:hover{
+background:#1e88e5;
+}
+
+.answers button:active{
+transform:translateY(4px);
+box-shadow:0 2px #0d47a1;
+}
+
+.correct{
+background:#4CAF50 !important;
+box-shadow:0 6px #1b5e20 !important;
+}
+
+.wrong{
+background:#e53935 !important;
+box-shadow:0 6px #8e0000 !important;
+}
+
+.restart{
+margin-top:40px;
+padding:14px 40px;
+font-size:18px;
+background:#ff9800;
+box-shadow:0 6px #e65100;
+}
+
+.restart:hover{
+background:#fb8c00;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="quiz">
+
+<h1>Konjunktiv I Quiz</h1>
+
+<div class="question">
+<p>1. Er sagt, er ___ krank.</p>
+<div class="answers">
+<button data-correct="false" onclick="check(this)">ist</button>
+<button data-correct="true" onclick="check(this)">sei</button>
+<button data-correct="false" onclick="check(this)">wäre</button>
+</div>
+</div>
+
+<div class="question">
+<p>2. Sie sagt, sie ___ morgen.</p>
+<div class="answers">
+<button data-correct="false" onclick="check(this)">kommt</button>
+<button data-correct="false" onclick="check(this)">käme</button>
+<button data-correct="true" onclick="check(this)">komme</button>
+</div>
+</div>
+
+<div class="question">
+<p>3. Er sagt, er ___ keine Zeit.</p>
+<div class="answers">
+<button data-correct="true" onclick="check(this)">habe</button>
+<button data-correct="false" onclick="check(this)">hat</button>
+<button data-correct="false" onclick="check(this)">hätte</button>
+</div>
+</div>
+
+<div class="question">
+<p>4. Sie sagt, sie ___ nach Berlin.</p>
+<div class="answers">
+<button data-correct="true" onclick="check(this)">fahre</button>
+<button data-correct="false" onclick="check(this)">fährt</button>
+<button data-correct="false" onclick="check(this)">führe</button>
+</div>
+</div>
+
+<div class="question">
+<p>5. Er sagt, er ___ das Buch gelesen.</p>
+<div class="answers">
+<button data-correct="false" onclick="check(this)">hat</button>
+<button data-correct="true" onclick="check(this)">habe</button>
+<button data-correct="false" onclick="check(this)">hätte</button>
+</div>
+</div>
+
+<div class="question">
+<p>6. Sie sagt, sie ___ viel lernen.</p>
+<div class="answers">
+<button data-correct="true" onclick="check(this)">müsse</button>
+<button data-correct="false" onclick="check(this)">muss</button>
+<button data-correct="false" onclick="check(this)">müsste</button>
+</div>
+</div>
+
+<div class="question">
+<p>7. Er sagt, er ___ Deutsch.</p>
+<div class="answers">
+<button data-correct="true" onclick="check(this)">lerne</button>
+<button data-correct="false" onclick="check(this)">lernt</button>
+<button data-correct="false" onclick="check(this)">lernte</button>
+</div>
+</div>
+
+<div class="question">
+<p>8. Sie sagt, sie ___ bald an.</p>
+<div class="answers">
+<button data-correct="false" onclick="check(this)">kommt</button>
+<button data-correct="false" onclick="check(this)">käme</button>
+<button data-correct="true" onclick="check(this)">komme</button>
+</div>
+</div>
+
+<button class="restart" onclick="restartQuiz()">Neu starten</button>
+
+</div>
+
+<script>
+
+function check(button){
+
+let container = button.parentElement
+let buttons = container.querySelectorAll("button")
+
+if(button.dataset.correct === "true"){
+button.classList.add("correct")
+}else{
+button.classList.add("wrong")
+
+buttons.forEach(b=>{
+if(b.dataset.correct==="true"){
+b.classList.add("correct")
+}
+})
+}
+
+buttons.forEach(b=>b.disabled=true)
+
+}
+
+function restartQuiz(){
+
+let buttons=document.querySelectorAll(".answers button")
+
+buttons.forEach(btn=>{
+btn.disabled=false
+btn.classList.remove("correct")
+btn.classList.remove("wrong")
+})
+
+}
+
+</script>
+
+</body>
+</html>
